@@ -1,7 +1,4 @@
-##### Basic
-* aaaa
-* bbbb
+##### 시작하기
+* 시스템 요구사항 
+* 설치 
 
-##### Advanced
-* test
-* test
