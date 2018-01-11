@@ -21,3 +21,5 @@
 
 ##### Advanced
 * Deploy 
+* Hot Swapping
+
