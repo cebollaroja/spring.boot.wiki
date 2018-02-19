@@ -18,7 +18,7 @@
 * Caching
 * Testing
 * Actuator
-* Gradle
+* [Gradle](https://github.com/cebollaroja/spring.boot/wiki/content_gradle)
 
 ##### Advanced
 * Deploy 
