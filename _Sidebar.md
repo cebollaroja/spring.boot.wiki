@@ -5,7 +5,7 @@
 * Embedded Containers 
 
 ##### 프로젝트 구성 
-* Code Structure
+* [Code Structure](https://github.com/cebollaroja/spring.boot/wiki/content_code_structure#code-structure)
 * Configuration (properties)
 * Template Engines
 * Profile
