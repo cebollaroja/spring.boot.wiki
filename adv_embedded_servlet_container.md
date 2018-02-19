@@ -1,6 +1,6 @@
 ## Embedded Servlet Container
 ### Servlets, Filters, Listeners
-스프링 부트에서는 ServletRegistrationBean, FilterRegistrationBean, ServletListenerRegistrationBean 을 사용하여 등록한다. 
+#### 1. ServletRegistrationBean, FilterRegistrationBean, ServletListenerRegistrationBean를 사용하는 방법 
 
 #### MyServlet.java
 ```java
@@ -271,3 +271,56 @@ public class ServletContainerConfig {
 2018-02-19 16:10:08.119  INFO 12304 --- [ost-startStop-1] o.s.b.w.servlet.ServletRegistrationBean  : Servlet myServlet mapped to [/hello]
 2018-02-19 16:10:08.120  INFO 12304 --- [ost-startStop-1] o.s.b.w.servlet.ServletRegistrationBean  : Servlet dispatcherServlet mapped to [/]
 ```
+
+#### 2. @WebServlet, @WebFilter, @WebListener 를 사용하는 방법 
+* 위 어노테이션을 사용하려면 @ServletComponentScan 을 선언해야 한다.
+* 위 어노테이션은 spring에서 제공하는 것이 아니라 servlet 3 에서 제공하는 어노테이션이다. 
+
+#### SampleFilter.java
+```java
+@WebFilter(urlPatterns = "/*")
+public class SampleFilter implements Filter {
+
+}
+```
+
+#### SampleServlet.java
+```java
+@WebServlet
+public class SampleServlet extends HttpServlet {
+
+}
+```
+
+#### SampleServletRequestListener.java
+```java
+@WebListener
+public class SampleServletRequestListener implements ServletRequestListener {
+
+}
+```
+
+#### SpringbootSamplesServletFilterListenerApplication.java
+```java
+package springboot.samples;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.web.servlet.ServletComponentScan;
+
+@SpringBootApplication
+@ServletComponentScan(basePackages = {
+		"springboot.samples.context.servlet",
+		"springboot.samples.context.filter",
+		"springboot.samples.context.listener"
+})
+public class SpringbootSamplesServletFilterListenerApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(SpringbootSamplesServletFilterListenerApplication.class, args);
+	}
+}
+```
+
+### 어떤 방법을 사용해야 할까? 
+* 개인 취향이지 않을까 싶은데 관리적인 측면에서 1번이 좀 더 명확하지 않나 생각해 봄. 
