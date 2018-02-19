@@ -18,6 +18,7 @@
 * Caching
 * Testing
 * Actuator
+* Gradle
 
 ##### Advanced
 * Deploy 
