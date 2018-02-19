@@ -20,7 +20,7 @@
 * [Gradle](https://github.com/cebollaroja/spring.boot/wiki/content_gradle)
 
 ##### Advanced
-* Embedded Servlet Container
+* [Embedded Servlet Container](https://github.com/cebollaroja/spring.boot/wiki/adv_embedded_servlet_container#embedded-servlet-container)
 * Deploy 
 * Hot Swapping
 
