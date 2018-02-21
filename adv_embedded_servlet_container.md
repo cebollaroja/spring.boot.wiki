@@ -324,3 +324,4 @@ public class SpringbootSamplesServletFilterListenerApplication {
 
 ### 어떤 방법을 사용해야 할까? 
 * 개인 취향이지 않을까 싶은데 관리적인 측면에서 1번이 좀 더 명확하지 않나 생각해 봄. 
+* filter 나 listener 에서 @Autowired를 사용하려면 2번 방법이 편하긴 한데 ...
