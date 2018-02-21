@@ -33,3 +33,148 @@ my.number.in.range=${random.int[1024,65536]}
 ```
 SpringApplication.setAddCommandLineProperties(false)
 ```
+
+### Application Property Files
+SpringApplication은 아래와 같은 순서로 해당 위치에 있는 application.properties 파일들을 불러와서 스프링의 Environment에 추가한다.  
+- A /config subdirectory of the current directory
+- The current directory
+- A classpath /config package
+- The classpath root
+
+파일 위치와 파일명은 환경 변수를 통해 변경할 수 있다. (os environment variable, system property, command-line argument)  
+* 파일명 변경 
+```
+$ java -jar myproject.jar --spring.config.name=myproject
+```
+
+* 위치 변경 
+```
+$ java -jar myproject.jar --spring.config.location=classpath:/default.properties,classpath:/override.properties
+```
+spring.config.location 이 디렉토리들을 포함하고 있을 경우 '/' 로 끝나야 한다.    
+
+* 설정 위치 검색 순서 (default)
+  - 1.file:./config/
+  - 2.file:./
+  - 3.classpath:/config/
+  - 4.classpath:/  
+
+
+* 설정 위치 검색 순서 (custom)
+  - 1.file:./custom-config/
+  - 2.classpath:custom-config/
+  ```
+  --spring.config.location=classpath:/custom-config/,file:./custom-config/
+  ```
+
+* 설정 위치 검색 순서 (additional-location)
+  - 1.file:./custom-config/
+  - 2.classpath:custom-config/
+  - 3.file:./config/
+  - 4.file:./
+  - 5.classpath:/config/
+  - 6.classpath:/
+  ```
+  --spring.config.additional-location=classpath:/custom-config/,file:./custom-config/
+  ```
+  spring.config.additional-location 사용 시 default 위치 보다 우선적으로 검색한다.
+
+
+### Profile-specific Properties
+활성화된 프로파일에 따라 프로퍼티 설정을 사용하려면 다음과 같은 이름으로 프로퍼티 파일을 생성하면 된다. 
+```
+application-{profile}.properties
+```
+활성화된 프로파일이 없으면 Environment는 디폴트 프로파일을 로드한다. (application-default.proeprties)  
+
+### Placeholders in Properties
+```
+app.name=MyApp
+app.description=${app.name} is a Spring Boot application
+```
+
+### Using YAML Instead of Properties
+'스타터'를 사용할 경우 기본으로 제공되므로 그냥 사용하면 되지만 아닌 경우 SnakeYAML 라이브러리를 추가해 줘야 한다.  
+
+#### YAML을 사용하면 어떤 이점이 있는가?
+- YAML is easily readable by humans.
+- YAML data is portable between programming languages.
+- YAML matches the native data structures of agile languages.
+- YAML has a consistent model to support generic tools.
+- YAML supports one-pass processing.
+- YAML is expressive and extensible.
+- YAML is easy to implement and use.
+
+추가로 properties를 사용할 경우 application-dev.properties, application-local.properties와 같이 별도의 파일로 관리를 했다면 YAML은 한 파일에서 profile 별 설정이 가능하다. 
+
+### Loading YAML
+YamlPropertiesFactoryBean loads YAML as Properties and the YamlMapFactoryBean loads YAML as a Map.
+
+* YAML
+```
+environments:
+	dev:
+		url: http://dev.example.com
+		name: Developer Setup
+	prod:
+		url: http://another.example.com
+		name: My Cool App
+```
+* Properties
+```
+environments.dev.url=http://dev.example.com
+environments.dev.name=Developer Setup
+environments.prod.url=http://another.example.com
+environments.prod.name=My Cool App
+```
+* YAML
+```
+my:
+servers:
+	- dev.example.com
+	- another.example.com
+```
+* Properties
+```
+my.servers[0]=dev.example.com
+my.servers[1]=another.example.com
+```
+
+@Value("${property}") 를 사용하는 방법은 계층 구조를 가지거나 리스트 구조를 가지는 프로퍼티에 사용하기에는 번거로운 점이 있다.  
+스프링은 Bean 형태로 프로퍼티를 사용할 수 있는 @ConfigurationProperties 를 제공한다.  
+```java
+package springboot.samples.properties;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.stereotype.Component;
+
+@Component
+@ConfigurationProperties(prefix="my")
+public class MyProperties {
+
+	private List<String> servers = new ArrayList<String>();
+
+	public List<String> getServers() {
+		return servers;
+	}
+
+	public void setServers(List<String> servers) {
+		this.servers = servers;
+	}
+}
+```
+@Component 가 지정되어 있으므로 @Autowired로 가져다 사용하는 방법도 있다. 
+
+
+
+
+
+
+
+
+
+
+
