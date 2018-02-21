@@ -168,6 +168,7 @@ public class MyProperties {
 ```
 @Component 가 지정되어 있으므로 @Autowired로 가져다 사용하는 방법도 있다. 
 
+#### servlet, filter, listener 에서는 어떻게 Properties를 가져다 사용할까?
 
 
 
