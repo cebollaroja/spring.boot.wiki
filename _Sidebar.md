@@ -5,7 +5,7 @@
 
 ##### 프로젝트 구성 
 * [Code Structure](https://github.com/cebollaroja/spring.boot/wiki/content_code_structure#code-structure)
-* Configuration (properties)
+* [Configuration (properties)](https://github.com/cebollaroja/spring.boot/wiki/content_properties)
 * Template Engines
 * Profile
 * Logging
