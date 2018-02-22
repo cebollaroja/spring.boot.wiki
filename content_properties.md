@@ -170,6 +170,15 @@ public class MyProperties {
 
 #### servlet, filter, listener 에서는 어떻게 Properties를 가져다 사용할까?
 
+### @PropertySource
+YAML 파일은 @PropertySource 어노테이션을 사용하여 불러올 수 없다.  
+@PropertySource를 사용하려면 properties 파일을 사용해야 한다.  
+
+* 참고 
+  Environment 에 custom 리소스를 추가하기 위해 @SpringBootApplication 어노테이션과 함께 @PropertySource 어노테이션을 사용하기도 하는데 스프링 부트에서는 권장하지 않는다. 정확한 이해는 잘 안되는데 auto configuration 할 때 @PropertySource 에 정의된 속성들을 미처 로드하지 못하는 경우가 있는 것으로 보임. 
+
+
+### Type-safe Configuration Properties
 
 
 
