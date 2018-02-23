@@ -180,11 +180,104 @@ YAML 파일은 @PropertySource 어노테이션을 사용하여 불러올 수 없
 
 ### Type-safe Configuration Properties
 
+```yaml
+my:
+  servers:
+    - google.com
+    - naver.com
+```
 
+```java
+@Component
+@ConfigurationProperties(prefix="my")
+public class MyProperties {
 
+	private List<String> servers = new ArrayList<String>();
 
+	public List<String> getServers() {
+		return servers;
+	}
 
+	public void setServers(List<String> servers) {
+		this.servers = servers;
+	}
+}
+```
 
+```java
+@Service
+public class MyService {
+    @Autowired private final MyProperties myProperties;
 
+    public void getServers() {
+        return myProperties.getServers();
+    }
+}
+```
+* 이 방법은 YAML 설정을 사용할 경우 적합하다. 
+* @ConfigurationProperties 어노테이션을 통해 bean 을 생성하지만, 해당 bean 안에 다른 컴포넌트를 inject 하는 것은 권장하지 않는다.  
 
+#### Relaxed Binding
+* Environment 프로퍼티들을 @ConfigurationProperties 빈에 매핑할 때 이름이 정확하게 매칭되지 않아도 된다. 
+
+```java
+package springboot.samples.properties;
+
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.stereotype.Component;
+
+@Component
+@ConfigurationProperties(prefix="user-info")
+public class UserInfoProperties {
+
+	private String firstName;
+	private String middleName;
+	private String lastName;
+	
+	public String getFirstName() {
+		return firstName;
+	}
+	public void setFirstName(String firstName) {
+		this.firstName = firstName;
+	}
+	public String getMiddleName() {
+		return middleName;
+	}
+	public void setMiddleName(String middleName) {
+		this.middleName = middleName;
+	}
+	public String getLastName() {
+		return lastName;
+	}
+	public void setLastName(String lastName) {
+		this.lastName = lastName;
+	}
+}
+```
+
+```yaml
+user-info:
+  firstName: monkey
+  middle-name: D
+  last_name: luffy
+```
+
+* .properties, .yml 파일에서 사용할 경우 'first-name' 과 같은 kebab case 스타일을 권장. 
+* prefix 는 '소문자' 와 'kebab case' 로만 사용해야 한다. 
+* 스프링 부트에서는 properties 값들이 lower-case kebab format 으로 저장하는 것을 권장.
+
+#### @ConfigurationProperties Validation
+@Validated 어노테이션을 지정하면 configuration 클래스에 JSR-303 제약 조건을 적용할 수 있다. 
+```java
+@ConfigurationProperties(prefix="acme")
+@Validated
+public class AcmeProperties {
+
+	@NotNull
+	private InetAddress remoteAddress;
+
+	// ... getters and setters
+
+}
+```
 
