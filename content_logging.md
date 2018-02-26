@@ -1,0 +1,89 @@
+## Logging
+스타터를 사용할 경우 logback 이 기본으로 사용된다. 
+
+### Log Level (logback)
+* ERROR
+* WARN
+* INFO
+* DEBUG
+* TRACE
+
+* ERROR 위 단계는 FATAL 인데, logback 에서 FATAL은 ERROR 에 포함된다. 
+
+```properties
+logging.level.root=WARN
+logging.level.org.springframework.web=DEBUG
+logging.level.org.hibernate=ERROR
+```
+
+### Console Output
+디폴트 로그 레벨은 INFO 이다. DEBUG 로 설정하는 방법은 커맨드 라인의 옵션이나 프로퍼티 속성을 통해 지정 가능하다. 
+```
+$ java -jar myapp.jar --debug
+```
+* application.properties
+```properties
+debug=true
+```
+
+### Color-coded Output
+```properties
+spring.output.ansi.enabled=detect (default)
+```
+
+### File Output
+스프링 부트는 기본적으로 로그를 콘솔에만 출력하고 파일에는 쓰지 않는다. 
+* 로그를 파일로 남기려면 logging.file, logging.path 프로퍼티를 설정한다.
+```properties
+logging.path=/tmp/log
+logging.file=${logging.path}/springboot.log
+```
+logging.file에 이름만 지정하면 현재 디렉토리에 파일이 생성되어 logging.path를 넣었는데 확인 필요.
+
+* 로그 파일은 10MB가 될 때마다 rotate 된다. rotate 되는 파일 사이즈는 logging.file.max-size 프로퍼티를 사용한다. 
+```properties
+logging.file.max-size=1MB (default 10MB)
+```
+max-size 초과 시 
+```
+-rw-rw-r--  1 xxx xxx   5407  2월 26 13:55 springboot.log
+-rw-rw-r--  1 xxx xxx   2878  2월 26 13:54 springboot.log.2018-02-26.0.gz
+```
+
+
+* rotate 된 파일들은 logging.file.max-history 설정을 하지 않는 한 무기한 보존된다.
+```properties
+logging.file.max-history=10
+```
+
+* logging은 애플리케이션 구동 시 이른 시점에 초기화 되므로, @ProperySource를 통해 로드할 경우 프로퍼티를 제대로 로드하지 못하므로 주의해야 한다. 
+
+
+### Custom Log Configuration
+스프링 부트에서 제공하는 프로퍼티 설정 외에 별도의 로깅 설정을 사용하고 싶으면 logging.config 프로퍼티에 설정 파일을 지정한다.
+
+Logback 이용 시 logback-spring.xml, logback-spring.groovy, logback.xml, logback.groovy 파일이 로드 된다. 
+
+```properties
+logging.conf=classpath:logback-spring.xml
+```
+
+* logback 이용 시 기존에는 보통 logback.xml 을 많이 이용하는데, 스프링 부트에서는 logback-spring.xml 을 사용하는 것을 권장. 
+* 클래스 로딩 이슈가 존재하므로 'executable jar' 형태로 동작할 경우에는 로깅 시스템으로 Java Util Logging 은 사용하지 말 것. 
+
+###  Profile-specific Configuration
+```xml
+<springProfile name="staging">
+	<!-- configuration to be enabled when the "staging" profile is active -->
+</springProfile>
+
+<springProfile name="dev, staging">
+	<!-- configuration to be enabled when the "dev" or "staging" profiles are active -->
+</springProfile>
+
+<springProfile name="!production">
+	<!-- configuration to be enabled when the "production" profile is not active -->
+</springProfile>
+```
+
+* 일반적인 애플리케이션이라면 properties 속성을 지정하는 것만으로도 충분하지만, 규모가 큰 애플리케이션의 경우 로깅 설정이 복잡할 수 있다. 이때는 외부의 설정 파일을 이용하는 것이 좋다. 
