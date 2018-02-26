@@ -14,7 +14,6 @@
 * Validation
 * MyBatis
 * Testing
----
 * Caching
 * JPA
 * Security
