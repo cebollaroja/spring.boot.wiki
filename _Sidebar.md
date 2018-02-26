@@ -6,13 +6,13 @@
 ##### 프로젝트 구성 
 * [Code Structure](https://github.com/cebollaroja/spring.boot/wiki/content_code_structure#code-structure)
 * [Configuration (properties)](https://github.com/cebollaroja/spring.boot/wiki/content_properties)
-* Template Engines
 * [Profile](https://github.com/cebollaroja/spring.boot/wiki/content_profile#profile)
 * Logging
+* Template Engines
 * Internationalization (i18n)
+* Validation
 * MyBatis
 * JPA
-* Validation
 * Security
 * Caching
 * Testing
