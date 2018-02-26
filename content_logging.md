@@ -65,7 +65,7 @@ logging.file.max-history=10
 Logback 이용 시 logback-spring.xml, logback-spring.groovy, logback.xml, logback.groovy 파일이 로드 된다. 
 
 ```properties
-logging.conf=classpath:logback-spring.xml
+logging.config=classpath:logback-spring.xml
 ```
 
 * logback 이용 시 기존에는 보통 logback.xml 을 많이 이용하는데, 스프링 부트에서는 logback-spring.xml 을 사용하는 것을 권장. 
