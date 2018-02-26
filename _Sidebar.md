@@ -13,10 +13,11 @@
 * Internationalization (i18n)
 * Validation
 * MyBatis
+* Testing
+---
+* Caching
 * JPA
 * Security
-* Caching
-* Testing
 * Actuator
 * [Gradle](https://github.com/cebollaroja/spring.boot/wiki/content_gradle)
 
