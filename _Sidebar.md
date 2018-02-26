@@ -7,7 +7,7 @@
 * [Code Structure](https://github.com/cebollaroja/spring.boot/wiki/content_code_structure#code-structure)
 * [Configuration (properties)](https://github.com/cebollaroja/spring.boot/wiki/content_properties)
 * [Profile](https://github.com/cebollaroja/spring.boot/wiki/content_profile#profile)
-* Logging
+* [Logging](https://github.com/cebollaroja/spring.boot/wiki/content_logging#logging)
 * Template Engines
 * Internationalization (i18n)
 * Validation
