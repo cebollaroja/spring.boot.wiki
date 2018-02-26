@@ -8,6 +8,7 @@
 * [Configuration (properties)](https://github.com/cebollaroja/spring.boot/wiki/content_properties)
 * [Profile](https://github.com/cebollaroja/spring.boot/wiki/content_profile#profile)
 * [Logging](https://github.com/cebollaroja/spring.boot/wiki/content_logging#logging)
+* Web MVC
 * Template Engines
 * Internationalization (i18n)
 * Validation
