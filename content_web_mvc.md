@@ -77,4 +77,44 @@ public class UserJsonSerializer {
 }
 ```
 
+### MessageCodesResolver
+* 다시 정리 할 것.
+
+### Static Content
+부트는 클래스패스 내에 정적 컨텐츠를 위한 /static 디렉토리를 제공한다. (/public or /resources or /META-INF/resources)  
+WebMvcConfigurer 를 추가하거나 addResourceHandlers 를 오버라이딩 하여 customize 할 수 있다. 
+
+기본적으로 리소스들은 /** 로 매핑 된다. 패턴을 변경하고 싶을 경우 아래와 같이 패턴을 지정한다.
+```properties
+spring.mvc.static-path-pattern=/resources/**
+```
+리소스의 위치를 변경하고 싶을 경우 아래와 같이 프로퍼티를 설정한다. 
+```properties
+spring.resources.static-locations=[/META-INF/resources/, /resources/, /static/, /public/]
+```
+* default location   
+  classpath:/META-INF/resources/  
+  classpath:/resources/  
+  classpath:/static/  
+  classpath:/public/  
+
+* jar 형태로 패키징 할 경우 /src/main/webapp 디렉토리를 사용하지 말 것. webapp는 war 패키징 때에만 사용된다. 
+
+### Welcome Page
+부트는 static welcome 페이지와 templated welcom 페이지를 모두 지원합니다. 
+부트는 static content 위치에 있는 index.html 파일을 찾고, 없으면 template 위치에서 찾는다. 
+
+
+### Custom Favicon
+static content 위치나 classpath 내에 favicon.ico 파일이 존재한다면 해당 파일을 사용한다. 
+
+### Path Matching and Content Negotiation
+스프링 MVC는 HTTP 요청과 핸들러를 매핑해주는 역할을 하는데, 기본적으로 suffix 패턴 매칭을 비활성화 한다.  
+즉, "GET /projects/spring-boot.json" 은 @GetMapping("/projects/spring-boot") 매핑에 매칭되지 않는다.  
+과거에는 브라우저에서 "Accept" 헤더를 올바르게 인식하도록 명확하게 하기 위해서 사용했지만 현재는 굳이 사용할 필요가 없다.  
+Query String은 별개. 
+
+
+### Template Engines
+
 
