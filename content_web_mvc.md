@@ -115,6 +115,9 @@ static content 위치나 classpath 내에 favicon.ico 파일이 존재한다면 
 Query String은 별개. 
 
 
-### Template Engines
+### [Template Engines](https://github.com/cebollaroja/spring.boot/wiki/content_template_engines#template-engines)
+
+
+
 
 
