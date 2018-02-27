@@ -27,4 +27,54 @@ public class MyConfiguration {
 ### Custom JSON Serializers and Deserializers
 jackson 을 이용하여 JSON 데이터를 serialize, deserialize 할 때, 데이터를 customize 하고 싶을 때 JsonSerializer 와 JsonDeserializer 클래스를 사용하면 된다. 스프링 부트에서는 @JsonComponent 를 통해 간편하게 bean으로 등록해 준다. 
 
+```java
+package springboot.samples.context;
+
+import java.io.IOException;
+
+import org.springframework.boot.jackson.JsonComponent;
+
+import com.fasterxml.jackson.core.JsonGenerator;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.TreeNode;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonDeserializer;
+import com.fasterxml.jackson.databind.JsonSerializer;
+import com.fasterxml.jackson.databind.SerializerProvider;
+
+import springboot.samples.domain.User;
+
+@JsonComponent
+public class UserJsonSerializer {
+
+	public static class UserSerializer extends JsonSerializer<User> {
+
+		@Override
+		public void serialize(User user, JsonGenerator gen, SerializerProvider serializers) throws IOException {
+			// TODO Auto-generated method stub
+			gen.writeStartObject();
+			gen.writeStringField("name", user.getName());
+			gen.writeStringField("value", Integer.toHexString(user.getValue()));
+			gen.writeEndObject();
+		}
+	}
+	
+	public static class UserDeserializer extends JsonDeserializer<User> {
+
+		@Override
+		public User deserialize(JsonParser jsonParser, DeserializationContext ctxt) throws IOException, JsonProcessingException {
+			// TODO Auto-generated method stub
+			TreeNode treeNode = jsonParser.getCodec().readTree(jsonParser);
+
+			User user = new User();
+			user.setName(treeNode.get("name").toString());
+			user.setValue(Integer.decode(treeNode.get("value").toString()));
+			
+			return user;
+		}
+	}
+}
+```
+
 
