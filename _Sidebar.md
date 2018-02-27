@@ -26,4 +26,4 @@
 * Hot Swapping
 
 ##### Appendix
-* Links
+* [Links](https://github.com/cebollaroja/spring.boot/wiki/appendix_links#links)
