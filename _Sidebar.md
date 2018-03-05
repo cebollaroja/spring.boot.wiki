@@ -10,7 +10,7 @@
 * [Logging](https://github.com/cebollaroja/spring.boot/wiki/content_logging#logging)
 * [Web MVC](https://github.com/cebollaroja/spring.boot/wiki/content_web_mvc#spring-web-mvc-framework)
 * [Template Engines](https://github.com/cebollaroja/spring.boot/wiki/content_template_engines#template-engines)
-* Internationalization (i18n)
+* [Internationalization (i18n)](https://github.com/cebollaroja/spring.boot/wiki/content_i18n#internalization-i18n)
 * Validation
 * MyBatis
 * Testing
