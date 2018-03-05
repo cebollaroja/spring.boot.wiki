@@ -22,7 +22,7 @@
 
 ##### Advanced
 * [Embedded Servlet Container](https://github.com/cebollaroja/spring.boot/wiki/adv_embedded_servlet_container#embedded-servlet-container)
-* Deploy 
+* [Deploy](https://github.com/cebollaroja/spring.boot/wiki/adv_deploy#deploying-spring-boot-applications)
 * Hot Swapping
 
 ##### Appendix
