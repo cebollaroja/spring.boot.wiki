@@ -55,5 +55,5 @@ mustache 스타터 사용 시 template 확장자는 .mustache 이다. .html 을 
 
 * [mustache 사이트](https://mustache.github.io/)
 * [mustache 매뉴얼](http://mustache.github.io/mustache.5.html)
-* [handlebars 스타터](https://github.com/allegro/handlebars-spring-boot-starter)
+* [handlebars 스타터](https://github.com/allegro/handlebars-spring-boot-starter)  
   공식적으로 지원하지는 않지만 mustache를 기반으로 한 wrapper 템플릿으로 많이 사용하는 템플릿 중 하나. 
