@@ -117,7 +117,59 @@ Query String은 별개.
 
 ### [Template Engines](https://github.com/cebollaroja/spring.boot/wiki/content_template_engines#template-engines)
 
+### Error Handling
+스프링 부트는 기본적으로 모든 에러들을 처리하기 위한 /error 매핑을 제공하며 컨테이너 내에 전역 에러 페이지로 등록되어 있다.  
+REST 형태일 경우 HTTP 상태와 예외 메시지 같은 세부적인 에러 내용을 JSON 형태로 응답한다.   
+페이지 형태일 경우 HTTP 상태와 예외 메시지 같은 세부적인 에러 내용을 "whitelabel" 에러 뷰로 응답한다.  
+
+기본 에러 핸들링 처리를 변경하려면 ErrorController 를 구현하고 빈으로 등록해야 한다.   
+아니면, @ControllerAdvice 어노테이션을 통해 커스터마이징 한다. 
 
 
+### Custom Error Pages
+상태 코드에 따라 HTML 에러 페이지를 제공하고 싶으면 /error 폴더 안에 파일을 추가한다.  
+파일의 이름은 상태 코드와 동일하거나 마스크 형태가 되어야 한다.  
+
+* status code - 404
+```
+src/
+ +- main/
+     +- java/
+     |   + <source code>
+     +- resources/
+         +- public/
+             +- error/
+             |   +- 404.html
+             +- <other public assets>
+```
+
+* status code - all 5xx 
+```
+src/
+ +- main/
+     +- java/
+     |   + <source code>
+     +- resources/
+         +- templates/
+             +- error/
+             |   +- 5xx.ftl
+             +- <other templates>
+```
+
+더 복잡한 형태의 매핑이 필요하다면 ErrorViewResolver 인터페이스를 구현해야 한다.  
 
 
+### Mapping Error Pages outside of Spring MVC
+Spring MVC를 사용하지 않을 경우에는 ErrorPageRegistrar를 이용하여 ErrorPages를 등록 해줘야 한다.  
+
+
+### CORS Support
+이전 브라우저에서는 처음 전송되는 리소스 도메인과 다른 도메인으로부터 리소스가 요청될 경우 보안상의 이유로 이를 제한 하였다.   
+(aaa.com 에서 페이지를 읽어왔는데 aaa-b.com 으로부터 js 파일을 읽어오는 경우 등)  
+이러한 크로스 도메인 문제를 피하기 위해 IFRAME, JSONP 같은 방법을 사용하지만 보안이나 편의성 등에서 부족한 점이 많았다.  
+스프링 부트 4.2에서부터는 CORS를 지원한다.  
+* @CrossOrigin 어노테이션을 이용하는 방법 
+* Global 설정 방법 
+* CorsFilter 설정 방법   
+
+[상세](https://docs.spring.io/spring/docs/5.0.4.RELEASE/spring-framework-reference/web.html#mvc-cors)
