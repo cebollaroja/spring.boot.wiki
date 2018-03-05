@@ -9,7 +9,7 @@
 * [Profile](https://github.com/cebollaroja/spring.boot/wiki/content_profile#profile)
 * [Logging](https://github.com/cebollaroja/spring.boot/wiki/content_logging#logging)
 * [Web MVC](https://github.com/cebollaroja/spring.boot/wiki/content_web_mvc#spring-web-mvc-framework)
-* Template Engines
+* [Template Engines](https://github.com/cebollaroja/spring.boot/wiki/content_template_engines#template-engines)
 * Internationalization (i18n)
 * Validation
 * MyBatis
