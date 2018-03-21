@@ -89,11 +89,11 @@ logging.config=classpath:logback-spring.xml
 * 일반적인 애플리케이션이라면 properties 속성을 지정하는 것만으로도 충분하지만, 규모가 큰 애플리케이션의 경우 로깅 설정이 복잡할 수 있다. 이때는 외부의 설정 파일을 이용하는 것이 좋다. 
 
 
-## Java Logging Framework
+### Java Logging Framework
 * java.util.logging (jul)
 * log4j
 * log4j2
-* logback
+* [logback](https://logback.qos.ch/index.html)
 * SLF4J
 * [Kibana](https://www.elastic.co/products/kibana)- Analyzes and visualizes log files. Some features require payment.
 * [Logstash](https://www.elastic.co/products/logstash) - Tool for managing log files.
@@ -110,3 +110,20 @@ private Logger logger = LoggerFactory.getLogger(CustomScheduler.class);
 
 logger.debug("");
 ```
+
+## Logback
+
+### Log4j 대신 왜 logback을 사용해야 하는가
+* 같은 개발자에 의해 log4j를 기반으로 재 작성된 것으로 더 나은 성능과 더 적은 메모리 공간을 필요로 한다.  
+* log4j는 몇년간 가장 많이 사용되는 프레임워크 였으므로 log4j를 기반으로 하는 logback 또한 그만큼 검증을 거쳤다고 볼 수 있다. 
+* logback-classic은 SLF4J API를 구현하므로 차후 프레임워크 변경 등이 수월하다. 
+* logback 은 XML 또는 Groovy 로 작성된 설정 파일을 사용할 수 있다. 
+* 설정 파일이 변경되면 자동으로 reloading 하는 기능을 제공한다. 설정을 변경하기 위해 WAS 를 재가동 할 필요가 없다. 
+* FileAppender를 통해 파일 서버에 로그를 남기다 파일 서버와 I/O failure 발생 시 로깅을 다시 동작하기 위해 WAS를 재가동 할 필요가 없다. 
+* TimeBasedRollingPolicy 또는 maxHistory 속성을 이용하여 아카이브 된 파일을 얼마동안 유지하고 삭제할지 설정할 수 있다. 
+* RollingFileAppender 를 통해 아카이브 된 로그 파일을 자동으로 압축한다. 
+* 개발, staging, 릴리즈 환경에 따라 별도의 로그 설정 파일을 두어 관리하지 않고 <if><then><else>를 통해 하나의 설정 파일에서 관리할 수 있다. 
+* 배포 서버의 로그 레벨을 WARN 으로 설정한 상태에서 문제가 발생하여 좀 더 상세한 로그 확인이 필요한 경우 로그 레벨을 DEBUG로 변경할 경우 로그 분석에 어려움이 있을 수 있다. 이 때는 Filter를 이용하여 로그 레벨을 WARN으로 두고 특정 사용자에게만 로그 레벨을 DEBUG 로 적용할 수 있다. 
+* ShiftingAppender는 사용자 또는 특정 조건에 맞게 로그를 분리하여 저장할 수 있다. 
+* 예외를 출력할 때 패키징 데이터가 포함된다. 어떤 버전의 라이브러리에서 발생한 것인지를 표시함으로써 확인이 용이하다. 
+* jetty, tomcat과 은 서블릿 컨테이너와 통합되어 http-access 로그 기능을 제공한다. 
