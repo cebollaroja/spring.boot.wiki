@@ -131,3 +131,83 @@ logger.debug("");
 ### Appender
 logback은 appedner라고 불리는 컴포넌트들에게 로그 이벤트를 기록하는 일을 위임한다.
 * ConsoleAppender
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+
+<!-- ConsoleAppender -->
+<appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+    	<pattern>%-4relative [%thread] %-5level %logger{35} - %msg %n</pattern>
+    </encoder>
+</appender>
+
+
+<root level="DEBUG">
+    <appender-ref ref="STDOUT" />
+</root>
+
+</configuration>
+```
+* FileAppender
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+<!-- FileAppender -->
+<appender name="FILE" class="ch.qos.logback.core.FileAppender">
+	<!-- 로그를 저장할 파일명. 파일이 존재하지 않으면 생성합니다. -->
+	<file>/tmp/springboot/test.log</file>
+	<!-- 파일이 존재하면 파일의 끝에 로그를 추가한다. -->
+	<append>true</append>
+	<!--
+		각각의 로그 이벤트를 output stream에 쓴 후 바로 flush 해준다.
+		모았다가 한번에 쓰는 것은 중간에 에러가 발생하면 로그 손실 우려가 있으므로 바로 flush 해주는 것이 안전하기는 하지만, 
+		그만큼 부하가 증가한다. 성능을 고려하여 설정하는 것이 좋다.   
+	 -->
+	<immediateFlush>true</immediateFlush>
+	<!--
+		encoder는 layout과 유사하지만 layout 보다는 encoder를 쓰는 것을 권장.  
+	 -->
+	<encoder>
+		<pattern>%-4relative [%thread] %-5level %logger{35} - %msg%n</pattern>
+	</encoder>
+</appender>
+
+
+<root level="DEBUG">
+    <appender-ref ref="STDOUT" />
+</root>
+
+</configuration>
+```
+**prudent** 속성  
+```
+  여러 JVM에서 동일한 로그 파일에 접근하는 경우 file lock을 적용한다. 기본값은 false 이다.  
+  true 로 설정할 경우 약 3배 정도의 처리 시간이 더 소요된다. 
+```
+**Uniquely named files**
+```xml
+<configuration>
+
+  <!-- Insert the current time formatted as "yyyyMMdd'T'HHmmss" under
+       the key "bySecond" into the logger context. This value will be
+       available to all subsequent configuration elements. -->
+  <timestamp key="bySecond" datePattern="yyyyMMdd'T'HHmmss"/>
+
+  <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+    <!-- use the previously created timestamp to create a uniquely
+         named log file -->
+    <file>log-${bySecond}.txt</file>
+    <encoder>
+      <pattern>%logger{35} - %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <root level="DEBUG">
+    <appender-ref ref="FILE" />
+  </root>
+</configuration>
+```
+
