@@ -87,3 +87,26 @@ logging.config=classpath:logback-spring.xml
 ```
 
 * 일반적인 애플리케이션이라면 properties 속성을 지정하는 것만으로도 충분하지만, 규모가 큰 애플리케이션의 경우 로깅 설정이 복잡할 수 있다. 이때는 외부의 설정 파일을 이용하는 것이 좋다. 
+
+
+## Java Logging Framework
+* java.util.logging (jul)
+* log4j
+* log4j2
+* logback
+* SLF4J
+* [Kibana](https://www.elastic.co/products/kibana)- Analyzes and visualizes log files. Some features require payment.
+* [Logstash](https://www.elastic.co/products/logstash) - Tool for managing log files.
+
+스프링 부트에서는 기본으로 jul,log4j2, logback 을 제공한다.  
+SLF4J 는 다양한 로깅 프레임워크들을 위한 추상 인터페이스를 제공한다.  
+즉, slf4j 인터페이스를 통해 로그를 남기도록 구현하면 slf4j를 구현한 어떤 로깅 프레임워크를 사용하든 상관없으며 변경도 자유롭다.  
+
+```java
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+private Logger logger = LoggerFactory.getLogger(CustomScheduler.class);
+
+logger.debug("");
+```
