@@ -127,3 +127,7 @@ logger.debug("");
 * ShiftingAppender는 사용자 또는 특정 조건에 맞게 로그를 분리하여 저장할 수 있다. 
 * 예외를 출력할 때 패키징 데이터가 포함된다. 어떤 버전의 라이브러리에서 발생한 것인지를 표시함으로써 확인이 용이하다. 
 * jetty, tomcat과 은 서블릿 컨테이너와 통합되어 http-access 로그 기능을 제공한다. 
+
+### Appender
+logback은 appedner라고 불리는 컴포넌트들에게 로그 이벤트를 기록하는 일을 위임한다.
+* ConsoleAppender
