@@ -283,3 +283,20 @@ logback은 appedner라고 불리는 컴포넌트들에게 로그 이벤트를 �
 * AsyncAppender
 
 ### Configuration
+
+**Automatic printing of status messages in case of warning or errors**  
+logback 자체에 대한 상태 메시지를 보여줄지를 설정합니다.
+```xml
+<configuration debug="true"> 
+</configuration>
+```
+
+**Automatically reloading configuration file upon modification**   
+운영중인 서비스에서 에러 발생 시 좀 더 자세한 정보 확인이 필요한 경우 로그 레벨을 조절할 필요가 있다.  
+이 기능을 통해 서비스 재시작 없이도 변경 시 자동으로 설정을 다시 읽어 들일 수 있다.   
+```xml
+<configuration scan="true" scanPeriod="30 seconds" > <!--milliseconds, seconds, minutes or hours-->
+  ...
+</configuration> 
+```
+
