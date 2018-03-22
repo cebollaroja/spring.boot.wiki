@@ -351,3 +351,55 @@ false 이면 org.springframework 패키지에 해나 로그만을 출력한다.
 
 2018-03-22 14:11:39,875 [pool-1-thread-1] [INFO ]  springboot.samples.LogScheduler.printLog - INFO LogScheduler.java:18 
 ```
+
+### Example
+* profile이 'dev' 이면 console에 로그를 출력하고, 'prod' 이면 파일에 로그를 쌓는다. 
+* 10분에 한번씩 설정을 자동으로 갱신하도록 한다. 
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration scan="true" scanPeriod="5 minutes" debug="true">
+	
+	<!-- property -->
+	<property name="LOG_HOME" value="/tmp/smtw" />
+
+	<springProfile name="dev">
+		<property name="LOG_LEVEL" value="DEBUG" />
+		<property name="LOG_APPENDER" value="CONSOLE" />
+	</springProfile>
+	
+	<springProfile name="prod">
+		<property name="LOG_LEVEL" value="INFO" />
+		<property name="LOG_APPENDER" value="ROLLING" />
+	</springProfile>
+
+	<!-- appender -->
+	<appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+	    <encoder>
+	    	<pattern>%d [%thread] %highlight([%-5level]) %logger.%method - %msg %F:%L %n</pattern>
+	    </encoder>
+	</appender>
+	
+	<appender name="ROLLING" class="ch.qos.logback.core.rolling.RollingFileAppender">
+	    <file>${LOG_HOME}/smtw.app.log</file>
+    	<rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+	      	<fileNamePattern>smtw-%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+	       	<maxFileSize>10MB</maxFileSize>    
+	       	<maxHistory>30</maxHistory>
+	       	<totalSizeCap>10GB</totalSizeCap>
+    	</rollingPolicy>
+	    <encoder>
+			<pattern>%d [%thread] %highlight([%-5level]) %logger.%method - %msg %F:%L %n</pattern>
+	    </encoder>
+	</appender>
+	
+	<!-- logger -->
+	<logger name="com.test.smtw" level="${LOG_LEVEL}" />
+	
+	<root level="INFO">          
+    	<appender-ref ref="${LOG_APPENDER}" />
+  	</root>
+
+</configuration> 
+```
