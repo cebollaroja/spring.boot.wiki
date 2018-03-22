@@ -335,3 +335,12 @@ logback 자체에 대한 상태 메시지를 보여줄지를 설정합니다.
 
 </configuration>
 ```
+
+**additivity**  
+```xml
+<logger name="org.springframework" level="INFO" additivity="false">
+```
+default 인 additivity = "true" 일 경우 위 로거는 org.springframework 패키지의 하위 로그들도 모두 출력하지만,   
+false 이면 org.springframework 패키지에 해나 로그만을 출력한다.
+
+
