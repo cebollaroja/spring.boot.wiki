@@ -300,3 +300,38 @@ logback 자체에 대한 상태 메시지를 보여줄지를 설정합니다.
 </configuration> 
 ```
 
+**Variable substitution**  
+```xml
+<configuration>
+
+  <property name="USER_HOME" value="/home/sebastien" />
+
+  <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+    <file>${USER_HOME}/myApp.log</file>
+   
+  </appender>
+
+</configuration>
+```
+```xml
+<configuration>
+
+  <property file="src/main/java/chapters/configuration/variables1.properties" />
+
+  <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+     <file>${USER_HOME}/myApp.log</file>
+   </appender>
+
+</configuration>
+```
+```xml
+<configuration>
+
+  <property resource="resource1.properties" />
+
+  <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+     <file>${USER_HOME}/myApp.log</file>
+   </appender>
+
+</configuration>
+```
