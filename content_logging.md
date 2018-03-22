@@ -273,3 +273,13 @@ logback은 appedner라고 불리는 컴포넌트들에게 로그 이벤트를 �
 
 </configuration>
 ```
+
+* SocketAppender
+* SSLSocketAppender
+* SMTPAppender
+* DBAppender
+* SyslogAppedner
+* SifitingAppender
+* AsyncAppender
+
+### Configuration
