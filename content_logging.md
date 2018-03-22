@@ -354,7 +354,7 @@ false 이면 org.springframework 패키지에 해나 로그만을 출력한다.
 
 ### Example
 * profile이 'dev' 이면 console에 로그를 출력하고, 'prod' 이면 파일에 로그를 쌓는다. 
-* 10분에 한번씩 설정을 자동으로 갱신하도록 한다. 
+* 5분에 한번씩 설정을 자동으로 갱신하도록 한다. 
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
