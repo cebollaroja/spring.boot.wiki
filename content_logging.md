@@ -211,3 +211,65 @@ logback은 appedner라고 불리는 컴포넌트들에게 로그 이벤트를 �
 </configuration>
 ```
 
+* RollingFileAppender
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+	<!-- RollingFileAppender (TimeBasedRollingPolicy) -->	
+	<appender name="ROLLING" class="ch.qos.logback.core.rolling.RollingFileAppender">
+	    <file>logFile.log</file>
+	    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+
+		<!-- daily rollover -->
+		<fileNamePattern>logFile.%d{yyyy-MM-dd}.log</fileNamePattern>
+		<!-- Daily rollover (at midnight) with automatic GZIP compression of the archived files. <fileNamePattern>/wombat/foo.%d.gz</fileNamePattern> -->
+			<!-- each file should be at most 100MB -->
+       		<maxFileSize>100MB</maxFileSize>   
+			<!-- keep 30 days' worth of history capped at 3GB total size -->
+			<!-- 
+				아카이브 파일들을 얼마동안 유지할 것인지를 설정. 아래의 경우 30일 보다 이전의 파일드르을 삭제한다. 
+				위에서 daily rollover를 설정 하였으므로 maxHistory는 days 값이 되며, monthly rollover면 maxHistory이면 month 값이 된다.  
+			-->
+			<maxHistory>30</maxHistory>
+			<!--
+				전체 아카이브 파일들의 용량의 총합을 설정. 용량을 벗어나면 오래된 것부터 삭제.   
+			-->
+			<totalSizeCap>3GB</totalSizeCap>
+	    </rollingPolicy>
+	
+	    <encoder>
+			<pattern>%-4relative [%thread] %-5level %logger{35} - %msg%n</pattern>
+	    </encoder>
+	</appender> 
+	
+	<!-- RollingFileAppender (FixedWindowRollingPolicy) -->
+	<appender name="FIXED_ROLLING" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    	<file>test.log</file>
+
+		<!--
+			트리거가 발생할 때마다 minIndex, 와 maxIndex 설정한 만큼 아카이브 파일이 생성된다.  
+		 -->
+	    <rollingPolicy class="ch.qos.logback.core.rolling.FixedWindowRollingPolicy">
+	      	<fileNamePattern>tests.%i.log.zip</fileNamePattern>
+	      	<minIndex>1</minIndex>
+	      	<maxIndex>3</maxIndex>
+	    </rollingPolicy>
+
+		<!-- 5MB가 될 때마다 tests.0.log.zip, tests.1.log.zip ... 과 같이 아카이브를 생성하도록 하는 트리거 (bytes, kilobytes, megabytes or gigabytes ) -->
+	    <triggeringPolicy class="ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy">
+	      	<maxFileSize>5MB</maxFileSize> <!-- default 10MB -->
+	    </triggeringPolicy>
+	    
+	    <encoder>
+	      	<pattern>%-4relative [%thread] %-5level %logger{35} - %msg%n</pattern>
+	    </encoder>
+  	</appender>
+	
+	
+	<root level="DEBUG">
+	    <appender-ref ref="ROLLING" />
+	</root>
+
+</configuration>
+```
