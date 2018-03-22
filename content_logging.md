@@ -344,3 +344,9 @@ default 인 additivity = "true" 일 경우 위 로거는 org.springframework 패
 false 이면 org.springframework 패키지에 해나 로그만을 출력한다.
 
 
+### Encoder (pattern)
+```xml
+<pattern>%d [%thread] [%-5level] %logger.%method - %msg %F:%L %n</pattern>
+
+2018-03-22 14:11:39,875 [pool-1-thread-1] [INFO ]  springboot.samples.LogScheduler.printLog - INFO LogScheduler.java:18 
+```
