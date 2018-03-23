@@ -100,6 +100,28 @@ spring.resources.static-locations=[/META-INF/resources/, /resources/, /static/, 
 
 * jar 형태로 패키징 할 경우 /src/main/webapp 디렉토리를 사용하지 말 것. webapp는 war 패키징 때에만 사용된다. 
 
+
+### WebJars
+maven, gradle 등을 통해 jar 형태의 라이브러리를 관리하는 것처럼 jQuery, Bootstrap 등 client-side 웹 라이브러리들을 jar 형태로 관리 할 수 있도록 한다.  
+
+[https://www.webjars.org/](https://www.webjars.org/)
+
+* build.gradle
+```gradle
+    compile ('org.webjars:jquery:3.3.1')
+    compile ('org.webjars:Semantic-UI:2.2.10')
+```
+jquery-3.3.1.jar, Semantic-UI-2.2.10.jar 파일 확인.  
+
+* html
+```html
+<script src="/webjars/jquery/3.3.1/jquery.min.js"></script>
+<script src="/webjars/Semantic-UI/2.2.10/semantic.min.js"></script>
+	
+<link rel="stylesheet" type="text/css" href="/webjars/Semantic-UI/2.2.10/semantic.min.css">
+```
+
+
 ### Welcome Page
 부트는 static welcome 페이지와 templated welcom 페이지를 모두 지원합니다. 
 부트는 static content 위치에 있는 index.html 파일을 찾고, 없으면 template 위치에서 찾는다. 
